@@ -66,6 +66,15 @@ hr {
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL_NAME = "qwen3:8b"
 
+# CineMind 展示模式設定
+try:
+    DEMO_MODE = (
+        str(st.secrets.get("CINEMIND_DEMO_MODE", "false")).lower()
+        == "true"
+    )
+except Exception:
+    DEMO_MODE = False
+
 # AI 分析功能
 def analyze_movie(movie_name, movie_content, analysis_type):
 
@@ -277,6 +286,10 @@ with st.sidebar:
 
     st.divider()
 
+if DEMO_MODE:
+    st.caption("展示模式")
+    st.caption("Sample Content · Streamlit")
+else:
     st.caption("Powered by Qwen 3 8B")
     st.caption("Local AI · Streamlit · Ollama")
 
