@@ -286,12 +286,12 @@ with st.sidebar:
 
     st.divider()
 
-if DEMO_MODE:
-    st.caption("展示模式")
-    st.caption("Sample Content · Streamlit")
-else:
-    st.caption("Powered by Qwen 3 8B")
-    st.caption("Local AI · Streamlit · Ollama")
+    if DEMO_MODE:
+        st.caption("展示模式")
+        st.caption("Sample Content · Streamlit")
+    else:
+        st.caption("Powered by Qwen 3 8B")
+        st.caption("Local AI · Streamlit · Ollama")
 
 # 網頁標題
 st.title("🎬 CineMind")
